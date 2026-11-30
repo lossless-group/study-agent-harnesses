@@ -41,6 +41,7 @@ previous pin" section with the details.
 | OpenHands | 2026-07-13 → 2026-11-22 | 2,145 | `v1.43.0` (2026-11-20) |
 | pi | 2026-07-13 → 2026-11-22 | 3,236 | `v1.6.0` (2026-11-20) |
 | tome | 2026-07-16 → 2026-07-16 | 0 | `v0.7.18` (2026-07-10) |
+| openmausbot | new pin, 2026-11-29 | — | `v0.1.187` (2026-11-29); pinned at that tag |
 
 What changed for this study: AutoGen is archived; OpenHands is now a
 frontend only; Pi built MCP into its core; Codex dropped its MCP server
@@ -80,6 +81,18 @@ Working checklist per entry:
 | First-party frontier-lab terminal harness (Rust rewrite); OS-level sandbox policies (Seatbelt; bubblewrap + seccomp) instead of prompt-level permission gates, own AGENTS.md/skills convention; MCP client only since the `mcp-server` mode was removed in September 2026 | [codex](./codex) |
 | TypeScript npm monorepo (`pi-ai`/`pi-agent-core`/`pi-coding-agent`/`pi-tui`, plus `pi-mcp`, `pi-durable`, `pi-telemetry` and others at v1.x); unified multi-provider LLM API, session rewind/branching, subagents and plan mode as example extensions, MCP built in since v0.99 on its own `pi-mcp` client, own AGENTS.md | [pi](./pi) |
 | Not a harness but a layer above 17 of them: one local catalog of skills, commands, agents and hooks, wired into each harness's native MCP config and rules file, then served over MCP so the agent searches and loads one skill at a time, by tier. Closest existing tool to context-v.dev's skill layer. Shallow pin; fetch with `git submodule update --init --depth 1 tome` | [tome](./tome) |
+| A harness of harnesses: a local chat app where each "bot" is a real `claude`, `codex`, `grok`, Pi or ACP CLI process behind one driver contract. Every MCP server runs behind an allow/deny `mcp-gate` proxy. Per-bot `MEMORY.md` + topic files under a 200-line budget, with capture/dream/tidy upkeep and an undo journal. Skills are symlinked into each engine's native folder and evolved by `/learn` plus a Hermes-derived background skill review. Apache-2.0 with a source-available `enterprise/`. Shallow pin; fetch with `git submodule update --init --depth 1 openmausbot` | [openmausbot](./openmausbot) |
+
+### Why OpenMausBot is here
+
+[OpenMausBot](https://github.com/milind-soni/OpenMausBot) (MausBot, maintained by
+Milind Soni / Supamaus Software; site [mausbot.com](https://mausbot.com/)) is the
+closest existing build of the cross-product shell this study serves. It swaps the
+engine, model, skills, memory and MCP scope per "bot", the way we want to swap them per
+product context, and it does this over the agent CLIs already on the machine rather
+than its own loop. It's also the only entry here that *evolves* skills (`/learn` and
+a background skill review ported from Hermes Agent), which covers the thinnest
+clause of the study question. See `context-v/profiles/Profile__OpenMausBot.md`.
 
 ## Candidates — surfaced, not yet pinned
 
@@ -97,8 +110,9 @@ consideration is on record before the pin decision is made.
   experience-based learning + meta-agent tool generation are the closest
   thing on this list to a **self-improving harness**, which is the
   thinnest-covered clause ("load or evolve skills") in the design-space
-  table today — every pinned entry does static/loaded skills, none does
-  self-improvement. Within the table its nearest kin is the **autogen**
+  table today — every pinned entry did static/loaded skills until OpenMausBot
+  (pinned 2026-11-29), whose `/learn` and background skill review are the first
+  self-improvement in the study; youtu-agent's RL-style approach is a different take. Within the table its nearest kin is the **autogen**
   row: a framework for *building* multi-agent systems, not a coding-CLI
   harness (opencode/aider/codex). Also ships benchmark eval (WebWalkerQA,
   GAIA) and an RL training pipeline — signals it's oriented toward agent

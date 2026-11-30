@@ -32,3 +32,7 @@
 	path = tome
 	url = https://github.com/devrelaicom/tome.git
 	shallow = true
+[submodule "openmausbot"]
+	path = openmausbot
+	url = https://github.com/milind-soni/OpenMausBot.git
+	shallow = true
